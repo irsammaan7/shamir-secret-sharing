@@ -1,0 +1,3 @@
+﻿Suggested GitHub description:
+Shamir secret sharing implementation in Python (educational cryptography).
+
