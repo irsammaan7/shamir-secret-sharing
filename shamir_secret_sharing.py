@@ -38,8 +38,8 @@ class ShamirSecretSharing:
         Returns:
             List of (x, y) coordinates representing the shares
         """
-        if threshold > num_shares:
-            raise ValueError("Threshold cannot be greater than number of shares")
+        if not (1 <= threshold <= num_shares) or num_shares < 1:
+            raise ValueError("Threshold and share count must satisfy 1 <= k <= n")
         
         # Generate random polynomial
         coefficients = self._generate_polynomial(secret, threshold - 1)
