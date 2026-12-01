@@ -1,4 +1,4 @@
-import random
+import secrets
 from typing import List, Tuple
 import numpy as np
 
@@ -14,7 +14,7 @@ class ShamirSecretSharing:
         """
         Generate a random polynomial of given degree with the secret as the constant term.
         """
-        coefficients = [secret] + [random.randint(0, self.prime - 1) for _ in range(degree)]
+        coefficients = [secret] + [secrets.randbelow(self.prime) for _ in range(degree)]
         return coefficients
 
     def _evaluate_polynomial(self, coefficients: List[int], x: int) -> int:
